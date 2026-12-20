@@ -424,14 +424,11 @@ bool fetchPrices() {
 
   dataAvailable = true;
   Serial.println();
-  Serial.println("CENY TANK ONO");
+  Serial.println("Ceny TankONO");
   Serial.println("----------------------");
 
-  Serial.println("Natural95:   " + benzin);
-  Serial.println("Natural95+:  " + benzinPlus);
-
-  Serial.println("Diesel:      " + diesel);
-  Serial.println("Diesel+:     " + dieselPlus);
+  Serial.println("Natural95: " + benzin + " Natural95+ " + benzinPlus);
+  Serial.println("Diesel:    " + diesel + " Diesel+    " + dieselPlus);
 
   Serial.println("----------------------");
   Serial.println("Aktualizace: " + timestamp);
@@ -453,7 +450,7 @@ void setup() {
   lcd.clear();
 
   lcd.setCursor(0, 0);
-  lcd.print("Tank ONO");
+  lcd.print("TankONO Display");
 
   lcd.setCursor(0, 1);
   lcd.print("Inicializace...");
