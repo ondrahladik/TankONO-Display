@@ -79,6 +79,26 @@ String dieselPlus = "--.--";
 String timestamp = "";
 
 bool dataAvailable = false;
+
+void showStatus(const char* title, const char* detail) {
+  char line[17];
+  lcd.clear();
+
+  uint8_t titleLength = strlen(title);
+  uint8_t titleStart = titleLength < 16 ? (16 - titleLength) / 2 : 0;
+  lcd.setCursor(titleStart, 0);
+  lcd.print(title);
+
+  memset(line, ' ', 16);
+  line[16] = '\0';
+  uint8_t detailLength = strlen(detail);
+  if (detailLength > 16) detailLength = 16;
+  uint8_t detailStart = detailLength < 16 ? (16 - detailLength) / 2 : 0;
+  memcpy(line + detailStart, detail, detailLength);
+  lcd.setCursor(0, 1);
+  lcd.print(line);
+}
+
 String getFuelName(uint8_t fuel) {
 
   switch (fuel) {
@@ -257,17 +277,15 @@ bool connectWiFi() {
   wm.setConfigPortalTimeout(180);
 
   const char* apName = "TankONO-Setup";
+  wm.setAPCallback([](WiFiManager*) {
+    Serial.println("Konfiguracni AP je aktivni");
+    showStatus("AKTIVNI AP", "TankONO-Setup");
+  });
 
   Serial.println();
   Serial.println("Spoustim WiFiManager...");
 
-  lcd.clear();
-
-  lcd.setCursor(0, 0);
-  lcd.print("WiFi pripojeni");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Cekejte...");
+  showStatus("PRIPOJUJI WIFI", "Cekejte prosim");
 
   bool connected = wm.autoConnect(apName);
 
@@ -275,13 +293,7 @@ bool connectWiFi() {
 
     Serial.println("WiFi pripojeni selhalo!");
 
-    lcd.clear();
-
-    lcd.setCursor(0, 0);
-    lcd.print("WiFi chyba");
-
-    lcd.setCursor(0, 1);
-    lcd.print("Restart...");
+    showStatus("WIFI CHYBA", "Restart zarizeni");
 
     delay(2000);
 
@@ -296,13 +308,7 @@ bool connectWiFi() {
   Serial.print("IP adresa: ");
   Serial.println(WiFi.localIP());
 
-  lcd.clear();
-
-  lcd.setCursor(0, 0);
-  lcd.print("WiFi pripojeno");
-
-  lcd.setCursor(0, 1);
-  lcd.print(WiFi.localIP());
+  showStatus("WIFI PRIPOJENO", "Spojeni navazano");
 
   delay(1500);
 
@@ -443,13 +449,7 @@ void setup() {
 
   backlightOn = true;
 
-  lcd.clear();
-
-  lcd.setCursor(4, 0);
-  lcd.print("TankONO");
-
-  lcd.setCursor(4, 1);
-  lcd.print("Display");
+  showStatus("VITEJTE", "TankONO Display");
 
   delay(4000);
   connectWiFi();
