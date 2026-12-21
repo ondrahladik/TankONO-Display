@@ -192,8 +192,6 @@ void handleButton() {
 
         longPressHandled = false;
 
-        Serial.println("Tlacitko stisknuto");
-
       }
       else {
         if (!longPressHandled) {
@@ -219,7 +217,7 @@ void handleButton() {
 
     longPressHandled = true;
 
-    Serial.println("Dlouhy stisk - 3 sekundy");
+    Serial.println("Dlouhy stisk");
     showSecondary();
 
   }
@@ -322,12 +320,8 @@ bool fetchPrices() {
 
   }
 
-  Serial.println();
-  Serial.println("Stahuji ceny Tank ONO...");
-
   WiFiClientSecure client;
 
-  // HTTPS bez ověřování certifikátu
   client.setInsecure();
 
   HTTPClient http;
@@ -358,8 +352,6 @@ bool fetchPrices() {
 
   http.end();
 
-  Serial.println("API odpoved:");
-  Serial.println(payload);
   StaticJsonDocument<512> doc;
 
   DeserializationError error =
@@ -449,13 +441,13 @@ void setup() {
 
   lcd.clear();
 
-  lcd.setCursor(0, 0);
-  lcd.print("TankONO Display");
+  lcd.setCursor(4, 0);
+  lcd.print("TankONO");
 
-  lcd.setCursor(0, 1);
-  lcd.print("Inicializace...");
+  lcd.setCursor(4, 1);
+  lcd.print("Display");
 
-  delay(1000);
+  delay(4000);
   connectWiFi();
   bool success = fetchPrices();
 
