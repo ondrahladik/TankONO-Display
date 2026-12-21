@@ -420,7 +420,6 @@ bool fetchPrices() {
   timestamp = newTimestamp;
 
   dataAvailable = true;
-  Serial.println();
   
   Serial.println("----------------------");
   Serial.println("Ceny TankONO");
@@ -433,7 +432,6 @@ bool fetchPrices() {
   Serial.println("Aktualizace: " + timestamp);
   Serial.println("----------------------");
   
-  Serial.println();
   updateDisplay();
 
   return true;
