@@ -164,7 +164,6 @@ void turnBacklightOn() {
 }
 void showSecondary() {
 
-  Serial.println();
   Serial.println("Prepnuti na vedlejsi obrazovku");
   secondaryMode = true;
 
@@ -196,7 +195,7 @@ void handleButton() {
       else {
         if (!longPressHandled) {
 
-          Serial.println("Kratky stisk");
+          Serial.println("Podsviceni LCD zapnuto");
 
           turnBacklightOn();
           secondaryMode = false;
@@ -416,14 +415,19 @@ bool fetchPrices() {
 
   dataAvailable = true;
   Serial.println();
-  Serial.println("Ceny TankONO");
+  
   Serial.println("----------------------");
+  Serial.println("Ceny TankONO");
 
+  Serial.println();
   Serial.println("Natural95: " + benzin + " Natural95+ " + benzinPlus);
   Serial.println("Diesel:    " + diesel + " Diesel+    " + dieselPlus);
 
-  Serial.println("----------------------");
+  Serial.println();
   Serial.println("Aktualizace: " + timestamp);
+  Serial.println("----------------------");
+  
+  Serial.println();
   updateDisplay();
 
   return true;
@@ -479,9 +483,6 @@ void loop() {
   if (millis() - lastFetch >= FETCH_INTERVAL) {
 
     lastFetch = millis();
-
-    Serial.println();
-    Serial.println("Interval aktualizace dosazen.");
 
     fetchPrices();
 
