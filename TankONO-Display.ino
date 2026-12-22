@@ -236,7 +236,6 @@ void handleButton() {
 
     longPressHandled = true;
 
-    Serial.println("Dlouhy stisk");
     showSecondary();
 
   }
