@@ -283,8 +283,6 @@ bool connectWiFi() {
   });
 
   Serial.println();
-  Serial.println("Spoustim WiFiManager...");
-
   showStatus("PRIPOJUJI WIFI", "Cekejte prosim");
 
   bool connected = wm.autoConnect(apName);
@@ -302,11 +300,6 @@ bool connectWiFi() {
     return false;
 
   }
-
-  Serial.println("WiFi pripojeno!");
-
-  Serial.print("IP adresa: ");
-  Serial.println(WiFi.localIP());
 
   showStatus("WIFI PRIPOJENO", "Spojeni navazano");
 
@@ -421,17 +414,8 @@ bool fetchPrices() {
 
   dataAvailable = true;
   
-  Serial.println("----------------------");
-  Serial.println("Ceny TankONO");
+  Serial.println("Ceny: N95 " + benzin + " | N95+ " + benzinPlus + " | D " + diesel + " | D+ " + dieselPlus);
 
-  Serial.println();
-  Serial.println("Natural95: " + benzin + " Natural95+ " + benzinPlus);
-  Serial.println("Diesel:    " + diesel + " Diesel+    " + dieselPlus);
-
-  Serial.println();
-  Serial.println("Aktualizace: " + timestamp);
-  Serial.println("----------------------");
-  
   updateDisplay();
 
   return true;
